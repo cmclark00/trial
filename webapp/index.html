@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pokemon RP2040 Editor</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>⚡ Pokemon RP2040 Editor</h1>
+            <p class="subtitle">Edit your Gen 1 & 2 Pokemon via RP2040-Zero</p>
+        </header>
+
+        <section class="connection-panel">
+            <div class="status-indicator" id="statusIndicator">
+                <span class="status-dot disconnected"></span>
+                <span id="statusText">Not Connected</span>
+            </div>
+            <button id="connectBtn" class="btn btn-primary">Connect to RP2040</button>
+        </section>
+
+        <section class="info-panel" id="infoPanel">
+            <h3>Instructions</h3>
+            <ol>
+                <li>Connect your RP2040-Zero to your computer via USB</li>
+                <li>Click "Connect to RP2040" and select your device</li>
+                <li>Initiate a trade from your Game Boy game</li>
+                <li>Edit Pokemon stats below</li>
+                <li>Click "Trade Back" to send Pokemon back to your game</li>
+            </ol>
+        </section>
+
+        <section class="pokemon-editor" id="pokemonEditor" style="display: none;">
+            <h2>Pokemon Editor</h2>
+
+            <div class="editor-grid">
+                <!-- Basic Info -->
+                <div class="editor-section">
+                    <h3>Basic Info</h3>
+                    <div class="form-group">
+                        <label for="species">Species ID:</label>
+                        <input type="number" id="species" min="1" max="251" />
+                        <span id="speciesName" class="helper-text"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="level">Level:</label>
+                        <input type="number" id="level" min="1" max="100" />
+                    </div>
+                    <div class="form-group">
+                        <label for="generation">Generation:</label>
+                        <select id="generation" disabled>
+                            <option value="1">Gen 1</option>
+                            <option value="2">Gen 2</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- HP and Stats -->
+                <div class="editor-section">
+                    <h3>HP & Stats</h3>
+                    <div class="form-group">
+                        <label for="currentHp">Current HP:</label>
+                        <input type="number" id="currentHp" min="0" />
+                    </div>
+                    <div class="form-group">
+                        <label for="maxHp">Max HP:</label>
+                        <input type="number" id="maxHp" min="1" max="999" />
+                    </div>
+                    <div class="form-group">
+                        <label for="attack">Attack:</label>
+                        <input type="number" id="attack" min="1" max="999" />
+                    </div>
+                    <div class="form-group">
+                        <label for="defense">Defense:</label>
+                        <input type="number" id="defense" min="1" max="999" />
+                    </div>
+                    <div class="form-group">
+                        <label for="speed">Speed:</label>
+                        <input type="number" id="speed" min="1" max="999" />
+                    </div>
+                    <div class="form-group">
+                        <label for="special">Special:</label>
+                        <input type="number" id="special" min="1" max="999" />
+                    </div>
+                </div>
+
+                <!-- Moves -->
+                <div class="editor-section">
+                    <h3>Moves</h3>
+                    <div class="form-group">
+                        <label for="move1">Move 1:</label>
+                        <input type="number" id="move1" min="0" max="255" />
+                        <span class="helper-text">PP: </span>
+                        <input type="number" id="pp1" min="0" max="99" class="pp-input" />
+                    </div>
+                    <div class="form-group">
+                        <label for="move2">Move 2:</label>
+                        <input type="number" id="move2" min="0" max="255" />
+                        <span class="helper-text">PP: </span>
+                        <input type="number" id="pp2" min="0" max="99" class="pp-input" />
+                    </div>
+                    <div class="form-group">
+                        <label for="move3">Move 3:</label>
+                        <input type="number" id="move3" min="0" max="255" />
+                        <span class="helper-text">PP: </span>
+                        <input type="number" id="pp3" min="0" max="99" class="pp-input" />
+                    </div>
+                    <div class="form-group">
+                        <label for="move4">Move 4:</label>
+                        <input type="number" id="move4" min="0" max="255" />
+                        <span class="helper-text">PP: </span>
+                        <input type="number" id="pp4" min="0" max="99" class="pp-input" />
+                    </div>
+                </div>
+
+                <!-- Experience & EVs -->
+                <div class="editor-section">
+                    <h3>Experience & EVs</h3>
+                    <div class="form-group">
+                        <label for="experience">Experience:</label>
+                        <input type="number" id="experience" min="0" max="16777215" />
+                    </div>
+                    <div class="form-group">
+                        <label for="hpEV">HP EV:</label>
+                        <input type="number" id="hpEV" min="0" max="65535" />
+                    </div>
+                    <div class="form-group">
+                        <label for="attackEV">Attack EV:</label>
+                        <input type="number" id="attackEV" min="0" max="65535" />
+                    </div>
+                    <div class="form-group">
+                        <label for="defenseEV">Defense EV:</label>
+                        <input type="number" id="defenseEV" min="0" max="65535" />
+                    </div>
+                    <div class="form-group">
+                        <label for="speedEV">Speed EV:</label>
+                        <input type="number" id="speedEV" min="0" max="65535" />
+                    </div>
+                    <div class="form-group">
+                        <label for="specialEV">Special EV:</label>
+                        <input type="number" id="specialEV" min="0" max="65535" />
+                    </div>
+                </div>
+
+                <!-- Gen 2 Specific -->
+                <div class="editor-section" id="gen2Section" style="display: none;">
+                    <h3>Gen 2 Specific</h3>
+                    <div class="form-group">
+                        <label for="happiness">Happiness:</label>
+                        <input type="number" id="happiness" min="0" max="255" />
+                    </div>
+                    <div class="form-group">
+                        <label for="heldItem">Held Item:</label>
+                        <input type="number" id="heldItem" min="0" max="255" />
+                    </div>
+                </div>
+            </div>
+
+            <div class="action-buttons">
+                <button id="updateBtn" class="btn btn-primary">Update Pokemon</button>
+                <button id="tradeBackBtn" class="btn btn-success">Trade Back to Game Boy</button>
+                <button id="resetBtn" class="btn btn-secondary">Reset Changes</button>
+            </div>
+        </section>
+
+        <section class="log-panel">
+            <h3>Activity Log</h3>
+            <div id="logOutput" class="log-output"></div>
+        </section>
+    </div>
+
+    <script src="js/serial-comm.js"></script>
+    <script src="js/pokemon-editor.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
